@@ -147,6 +147,15 @@ def bump(plugin):
     return meta["version"]
 
 
+def log_change(version, note):
+    """Newest first. Teammates compare their installed version with this list."""
+    path = os.path.join(ROOT, "CHANGELOG.md")
+    head = "# Changelog\n\nEvery publish is one version. Newest first. Your installed version: ask Claude «which peak-circle version do I have?».\n"
+    body = open(path).read().split("\n", 3)[3] if os.path.exists(path) else ""
+    entry = f"\n## v{version} · {datetime.date.today():%d %b %Y}\n- {note}\n"
+    open(path, "w").write(head + entry + body)
+
+
 def main():
     if not os.path.exists(SCRUB):
         sys.exit(f"Missing {SCRUB}: refusing to publish without the scrub rules")
@@ -166,6 +175,7 @@ def main():
         print("Dry run clean: nothing private found. Not committed.")
         return
     versions = {p: bump(p) for p in PUBLIC}
+    log_change(max(versions.values()), note)
     subprocess.run(["claude", "plugin", "validate", ROOT], check=True)
     subprocess.run(["git", "-C", ROOT, "add", "-A"], check=True)
     v = max(versions.values())

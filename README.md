@@ -19,8 +19,10 @@ Restart Claude. Then ask, for example: «build the Circle invite» or «clips fr
 
 **Clips only, once per Mac:** tell Claude «set up session-clipper on my Mac». It installs ffmpeg, whisper, node and the video studio.
 
-## Updates
-They arrive by themselves when Claude restarts. To pull now: «update the appstairs-skills plugins».
+## Updates and versions
+- Everyone gets the same version. Updates arrive by themselves when Claude restarts; to pull now: «update the appstairs-skills plugins».
+- Every change is a new version, listed in [CHANGELOG.md](CHANGELOG.md). Old versions stay in the history and can be restored.
+- Don't edit your installed copy: the next update replaces it. Send the correction to the kit's owner instead.
 
 ## Licences
 Fonts in `kit/studio/public/fonts` are Cairo and Outfit (SIL Open Font License 1.1). Peak and Peak Circle names, the Peak symbol, the Circle sound and outro are AppStairs brand assets: use them only to make Peak Circle content.
