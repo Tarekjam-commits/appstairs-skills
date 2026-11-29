@@ -8,7 +8,7 @@ metadata:
 
 # Email outreach (Peak Circle)
 
-Every email goes out **from host@yourcompany.com, one per person, in his name.** the email owner prepares everything; **Tarek approves the preview and presses send.** Nothing is sent before he has seen every version.
+Every email goes out **from host@yourcompany.com, one per person, in his name.** the email owner prepares everything; **Tarek approves the preview and presses send.** the email owner prepares; Tarek personalises and sends. Nothing is sent before he has seen every version.
 
 This is the process that sent Circle #2 (67 invites + 43 follow-ups), Circle #3 (111 last-call, 36 follow-ups) with 0 failures. Follow it as is.
 
@@ -19,7 +19,7 @@ This is the process that sent Circle #2 (67 invites + 43 follow-ups), Circle #3 
 | 2 List | builds `people.json` from Peak › Circle · Contacts | pulls new bookings if she can't see them (see step 2) |
 | 3 Copy | drafts text in his voice, gets his OK | approves the words |
 | 4 Build + preview | builds every email, sends him the preview | approves the look |
-| 5 Send | tests to herself through Peak, sets the send row to "Waiting for Tarek" | says "send"; his Claude sends through Peak |
+| 5 Hand over | attaches the finished email + list + phone screenshots to the week task, sets the send row to "Waiting for Tarek", mentions him | personalises it and sends it himself from his address |
 | 6 After | updates both Peak databases: who got what, who came, notes, bounces | — |
 
 ## Templates in this skill (pick by email)
@@ -68,14 +68,12 @@ Copy the folder into a new working folder per send; never edit the skill's own c
 4. Check: every link opens, every first name is right, no «{first}» left, 375px phone width has no sideways scroll.
 5. Send Tarek a screenshot of each version (came / missed) + subject lines. Wait for his "correct".
 
-## 5. Send — through Peak (no keys, no passwords)
-Peak has a tool **`send_email_campaign`** (Peak connector). Peak's email key stays on Peak's server; nobody pastes anything.
-- **Turn the build into calls**: one `versions` object (version → subject + html, the greeting as `{{greeting}}`), the images once (`images`: cid + base64, referenced as `src="cid:photo"`), and the list in chunks of **max 50** recipients (`{email, version, vars: {greeting}}`). Pattern: `templates/invite/export_campaign.py`.
-- **Test** (anyone): `mode: "test"` → one email per version, only to the caller's own inbox. the email owner tests to herself; Tarek tests to himself before he approves.
-- **Send** (admins only = Tarek's Claude): `mode: "send"`, same `campaign` id for every chunk (e.g. `circle5-invite`). Repeating a chunk never double-sends (same campaign + address = one email, 24 h).
-- The sender is always the caller's own @yourcompany.com address, so the invite goes from Tarek only when Tarek's Claude sends it. Replies land in his inbox; it won't show in his Gmail Sent folder.
-- the email owner's part ends at: built emails + her own test + the Email sends row = "Waiting for Tarek". Tarek says "send" → his Claude runs the send.
-- Fallback if the Peak tool is down: `send_gmail.py` / `send_resend.py` in the campaign folder (they ask Tarek for his own password/key, never saved).
+## 5. Hand over to Tarek (he sends, never the email owner)
+Tarek sends every Circle email himself, from his own address. the email owner's part ends at a ready package:
+- On the week task, attach: the built emails (one `out/` file per person, or one per version), `preview.html`, a phone screenshot of each version, and the list (`people.json` or a CSV: name, email, version, personal line).
+- Set the Circle · Email sends row to "Waiting for Tarek" and mention him in a comment: which email, how many people, send day.
+- Tarek personalises and fires it from his side (his Claude can use `send_gmail.py` / `send_resend.py` in the folder; they ask for his own password or key and never save it).
+- Never send Circle emails yourself, never ask for his password.
 
 ## 6. After the send (and after every Circle)
 - **Circle · Email sends** row: Sent, Bounced, Replies, Send status = Sent, Lessons (what Tarek corrected this time).

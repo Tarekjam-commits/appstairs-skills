@@ -1,7 +1,7 @@
 {
   "name": "peak-circle",
   "description": "Run a weekly community session like Peak Circle: the invite, last-call and follow-up emails, and 40–60 s clips from each recording (with the video studio and outro inside).",
-  "version": "2026.11.29.2",
+  "version": "2026.11.29.3",
   "author": {
     "name": "AppStairs"
   }
