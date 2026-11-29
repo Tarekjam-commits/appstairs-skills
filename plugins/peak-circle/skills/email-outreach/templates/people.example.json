@@ -1,0 +1,4 @@
+[
+ {"seat": 1, "name": "Full Name As Booked", "email": "name@example.com", "first": "أحمد", "group": "came", "line": "One personal line about what they said live, or empty"},
+ {"seat": 2, "name": "Another Person", "email": "other@example.com", "first": "", "group": "missed", "line": ""}
+]

@@ -1,0 +1,12 @@
+{
+  "name": "appstairs-skills",
+  "owner": { "name": "AppStairs" },
+  "metadata": { "description": "Claude skills from AppStairs that anyone can use." },
+  "plugins": [
+    {
+      "name": "peak-circle",
+      "description": "Peak Circle: weekly session emails + clips from each recording (templates, tools and video studio inside).",
+      "source": "./plugins/peak-circle"
+    }
+  ]
+}
